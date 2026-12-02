@@ -58,6 +58,7 @@ function ipadShape(w, h) {
   duoShape(null);
   b.classList.toggle('portrait', sh.portrait); b.classList.toggle('compact', reshaped);
   b.classList.toggle('dense', reshaped && sh.dense); b.classList.toggle('fitpages', reshaped && s < 0.97);
+  b.classList.toggle('tall', !sh.portrait && sh.h > STAGE_H);
   app.style.width = sh.w + 'px'; app.style.height = sh.h + 'px';
   return sh;
 }
@@ -74,18 +75,23 @@ test('an iPad Air keeps the tablet\'s width on its side and the screen\'s on end
 test('on an iPad Air the recipe\'s numbers stand clear of their buttons', function (T) {
   [[1180, 820], [820, 1180], [1366, 1024], [1024, 1366]].forEach(function (s) {
     ipadShape(s[0], s[1]);
+    var f = T.el('.recipe').getBoundingClientRect().width / T.el('.recipe').offsetWidth;
     var name = s[0] + 'x' + s[1];
     T.eq(document.body.classList.contains('compact'), s[1] > s[0], name + ': only on end is the stage reshaped');
+    T.eq(document.body.classList.contains('tall'), s[0] > s[1], name + ': on its side it is the tablet\'s, taller');
     T.all('#recipeNormal .dose-block').forEach(function (c) {
       if (!c.offsetWidth) return;
       var e = c.querySelector('.dose-num,.rv,.th-wrap'), btn = c.querySelectorAll('.dose-adj>.ms-btn');
       if (!e || btn.length < 2) return;
       var rg = document.createRange(); rg.selectNodeContents(e);
       var t = rg.getBoundingClientRect(), lo = btn[0].getBoundingClientRect(), hi = btn[btn.length - 1].getBoundingClientRect();
-      T.atMost(Math.round(lo.right - t.left), 0, name + ' ' + c.id + ' "' + e.textContent.trim() + '" clear of its -');
-      T.atMost(Math.round(t.right - hi.left), 0, name + ' ' + c.id + ' clear of its +');
+      T.atMost(Math.round(lo.right - t.left), -8 * f, name + ' ' + c.id + ' "' + e.textContent.trim() + '" 8px clear of its -');
+      T.atMost(Math.round(t.right - hi.left), -8 * f, name + ' ' + c.id + ' 8px clear of its +');
     });
   });
+  ipadShape(1180, 820);
+  var minus = T.el('#cellDose .dose-adj>.ms-btn'), r = duoReach(minus);
+  T.ok(r.w >= r.dw + 3, 'the narrower - still answers beyond what is drawn (' + r.w + ' for ' + r.dw + ')');
   duoShape(null);
 });
 

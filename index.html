@@ -3644,6 +3644,29 @@ body.portrait #slDetail{grid-template-columns:minmax(0,1fr);grid-template-rows:m
 body.portrait #slDetail .sl-view{grid-column:1;grid-row:1}
 body.portrait #slDetail .sl-edit{grid-column:1;grid-row:2}
 body.portrait #slDetail .ep-save-bar{grid-column:1;grid-row:3}
+/* ── The recipe's cells, a size down on the iPad ─────────────────────
+   Upstream 1.249 sets a cell's number at 20px and its caption and unit at
+   15px between two 36px buttons, in a cell 133 wide: "18.0g" and "36.0g"
+   stand 3px off their - and +, and on the iPad, where the stage is the
+   tablet's on its side (.tall), the numbers read too large for the card.
+   There, and on every reshaped stage, numbers are 18px and captions and units
+   13px; the buttons are drawn 32 wide and answer 36, reaching out into the
+   gap beside the cell, so the number has 10px clear on each side and the
+   buttons are as easy to hit as they were. The recipe, the grinder and the
+   mode panes share the cell, so they share this. A 1280x800 tablet keeps
+   upstream's cell as it is. */
+body:is(.tall,.compact) :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj{grid-template-columns:32px minmax(0,1fr) 32px}
+body:is(.tall,.compact) :is(#recipeNormal,#grinderCard,.rc-mode) .ms-btn{position:relative}
+body:is(.tall,.compact) :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj>.ms-btn:first-child::after{content:'';position:absolute;inset:0 0 0 -4px}
+body:is(.tall,.compact) :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj>.ms-btn:last-child::after{content:'';position:absolute;inset:0 -4px 0 0}
+body:is(.tall,.compact) .app :is(#recipeNormal,#grinderCard,.rc-mode) .dose-stack>.dose-lbl,
+body:is(.tall,.compact) .app :is(#recipeNormal,#grinderCard,.rc-mode) .rc-info>.dose-lbl{font-size:13px;line-height:15px}
+body:is(.tall,.compact) .app :is(#recipeNormal,#grinderCard,.rc-mode) .dose-stack>:is(.dose-num,.rv,.grind-val,.th-wrap),
+body:is(.tall,.compact) .app :is(#recipeNormal,#grinderCard,.rc-mode) .th-wrap>.th-val,body:is(.tall,.compact) .app #grinderCard .th-wrap>.grind-val,
+body:is(.tall,.compact) #recipeNormal .rc-info>.iv,body:is(.tall,.compact) .app .recipe #recipeNormal .rc-info .dose-stop{font-size:18px;line-height:20px}
+body:is(.tall,.compact) .app :is(#recipeNormal,#grinderCard,.rc-mode) .lu,body:is(.tall,.compact) #recipeNormal .rc-stop .dose-stop .lu{font-size:13px}
+body:is(.tall,.compact) .app :is(#recipeNormal) .dose-stack>.dose-num.long{font-size:16px}
+body:is(.tall,.compact) .app #grinderCard #grindRow .th-wrap>.grind-val.tight{font-size:15px}
 /* ── Unfolded Duo: what the reshaped stage squeezed ────────────────────
    Each rule below answers something measured on 890x626 and 626x890, in
    stage pixels. */
@@ -3653,9 +3676,6 @@ body.portrait #slDetail .ep-save-bar{grid-column:1;grid-row:3}
    number needs before the number gives up size: they are drawn 30 wide and
    answer 34, reaching out into the gap beside the cell, not over the number. */
 body.dense :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj{grid-template-columns:30px minmax(0,1fr) 30px}
-body.dense :is(#recipeNormal,#grinderCard,.rc-mode) .ms-btn{position:relative}
-body.dense :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj>.ms-btn:first-child::after{content:'';position:absolute;inset:0 0 0 -4px}
-body.dense :is(#recipeNormal,#grinderCard,.rc-mode) .dose-adj>.ms-btn:last-child::after{content:'';position:absolute;inset:0 -4px 0 0}
 /* The long-press hint hangs below the five actions, and on its side the header
    has no bottom padding to hang it in, so it sat on the header's edge. The
    actions take 3px less above and below and the hint comes up into the room. */
@@ -6186,6 +6206,9 @@ function fitStage(){
   b.classList.toggle('portrait',sh.portrait);
   var reshaped=sh.portrait||sh.w<STAGE_W;
   b.classList.toggle('compact',reshaped);
+  // .tall: the tablet's width, made taller for a screen nearer square (an
+  // iPad on its side). Its pages are the tablet's; only its type is the iPad's.
+  b.classList.toggle('tall',!sh.portrait&&sh.h>STAGE_H);
   // .dense is the stage under 800 on its short side: the Duo, not an iPad
   b.classList.toggle('dense',reshaped&&!!sh.dense);
   // A screen of the tablet's own shape, only smaller, keeps the pages it always
