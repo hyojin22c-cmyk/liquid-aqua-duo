@@ -3568,36 +3568,29 @@ body.compact .app .chart-head .chart-legend{flex:0 1 auto;min-width:0;justify-co
    into one stack: the readings across the top, the profile beside the recipe,
    the bean beside the last shot, and the graphs given the rest of the height,
    which is where a tall screen has room to spare. */
-body.portrait .app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+/* Half the width was too little for the recipe: 360 at the Duo's 720, where
+   steam's seven controls need 400 and "-5 50 +5" ran together, and 410 at the
+   iPad Air's 820, where "18.0g" and "36.0g" ran into their buttons. The covers
+   need less than half -- the middle one is 242 wide -- so on any screen stood
+   on end the profile takes 42.5% and the recipe the rest, while the bean and
+   the last shot under them stay half and half. */
+body.portrait .app{grid-template-columns:minmax(0,17fr) minmax(0,3fr) minmax(0,20fr);
   grid-template-rows:auto auto auto auto minmax(0,2fr) minmax(0,1fr);
-  grid-template-areas:'hd hd' 'lv lv' 'car rec' 'bean last' 'ch ch' 'tc tc'}
+  grid-template-areas:'hd hd hd' 'lv lv lv' 'car rec rec' 'bean bean last' 'ch ch ch' 'tc tc tc'}
 body.portrait .app:has(#camCard:not([hidden])){
   grid-template-rows:auto auto minmax(0,1.2fr) auto auto minmax(0,2fr) minmax(0,1fr);
-  grid-template-areas:'hd hd' 'lv lv' 'cam cam' 'car rec' 'bean last' 'ch ch' 'tc tc'}
+  grid-template-areas:'hd hd hd' 'lv lv lv' 'cam cam cam' 'car rec rec' 'bean bean last' 'ch ch ch' 'tc tc tc'}
 /* .app> and not a bare .center: the profile cover in the middle of the
    carousel is also .center, and dissolving it left its drawing loose across
    the card with no cover around it. */
-/* At 720 across, half the width was 360 for the recipe, and steam's seven
-   controls need the 400 they have at 800: "-5 50 +5" ran together. The covers
-   need less than half -- the middle one is 242 wide -- so the profile takes
-   42.5% and the recipe the rest, while the bean and the last shot under them
-   stay half and half. */
-body.dense.portrait .app{grid-template-columns:minmax(0,17fr) minmax(0,3fr) minmax(0,20fr);
-  grid-template-areas:'hd hd hd' 'lv lv lv' 'car rec rec' 'bean bean last' 'ch ch ch' 'tc tc tc'}
-body.dense.portrait .app:has(#camCard:not([hidden])){
-  grid-template-areas:'hd hd hd' 'lv lv lv' 'cam cam cam' 'car rec rec' 'bean bean last' 'ch ch ch' 'tc tc tc'}
 /* The grinder card (upstream 1.249) has no place in the stack and fell to the
    bottom, half wide, under the graphs. It goes under the recipe, beside the
    covers, whose height the two share. */
 body.portrait .app:has(#grinderCard:not([hidden]):not(.off-mode)){
   grid-template-rows:auto auto auto auto auto minmax(0,2fr) minmax(0,1fr);
-  grid-template-areas:'hd hd' 'lv lv' 'car rec' 'car grd' 'bean last' 'ch ch' 'tc tc'}
+  grid-template-areas:'hd hd hd' 'lv lv lv' 'car rec rec' 'car grd grd' 'bean bean last' 'ch ch ch' 'tc tc tc'}
 body.portrait .app:has(#camCard:not([hidden])):has(#grinderCard:not([hidden]):not(.off-mode)){
   grid-template-rows:auto auto minmax(0,1.2fr) auto auto auto minmax(0,2fr) minmax(0,1fr);
-  grid-template-areas:'hd hd' 'lv lv' 'cam cam' 'car rec' 'car grd' 'bean last' 'ch ch' 'tc tc'}
-body.dense.portrait .app:has(#grinderCard:not([hidden]):not(.off-mode)){
-  grid-template-areas:'hd hd hd' 'lv lv lv' 'car rec rec' 'car grd grd' 'bean bean last' 'ch ch ch' 'tc tc tc'}
-body.dense.portrait .app:has(#camCard:not([hidden])):has(#grinderCard:not([hidden]):not(.off-mode)){
   grid-template-areas:'hd hd hd' 'lv lv lv' 'cam cam cam' 'car rec rec' 'car grd grd' 'bean bean last' 'ch ch ch' 'tc tc tc'}
 body.portrait .app>.center,body.portrait .app>.right{display:contents}
 body.portrait header{grid-area:hd;flex-wrap:wrap;row-gap:8px;padding:10px 14px 20px}
@@ -3674,6 +3667,13 @@ body.compact:not(.portrait) .aux-hint{top:calc(100% - 1px)}
 body.compact .bean-row{min-height:32px}
 body.compact .bean-edit{min-height:32px}
 body.compact .bean-chips{margin-top:6px}
+/* A card's chips in the bean list hold what was typed for the bean, and a
+   roast level such as "Medium-Dark (2차 크랙 초반~절정)" is longer than the card
+   is wide: in a chip 26px tall it broke onto two lines that ran over the chip
+   under it and out of the foot of the card, on any screen and worst on end.
+   A chip keeps to one line and ends in "..."; the bean's editor has it whole. */
+body .ep-chips>.bg-chip{display:inline-block;max-width:100%;line-height:26px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Shot log. On its side the list gives the record 30px; on end the list is a
    strip above the record instead of a third of its width beside it. */
 body.compact:not(.portrait) #shotLogPage .ep-body{grid-template-columns:270px minmax(0,1fr)}
@@ -6132,13 +6132,21 @@ function safeInsets(){
   var cs=getComputedStyle(p);
   return { t:parseFloat(cs.paddingTop)||0, r:parseFloat(cs.paddingRight)||0,
            b:parseFloat(cs.paddingBottom)||0, l:parseFloat(cs.paddingLeft)||0 }; }
+// The iPad Air was given 800 across on end and 1151x800 / 1100x825 on its side,
+// the 13-inch at 124-128%: the recipe's numbers ran into their - and + (the
+// right column was 410 where the cells were drawn for 440) and on end the
+// recipe had half of 800. A screen that is wide enough does not have to give
+// up width. On its side one that shows the tablet's 1280 at 87% or better
+// keeps the 1280 and is only taller, so its pages are the tablet's own; on
+// end one wider than 800 is as wide as the screen, up to the 1280.
 function stageShape(vw,vh){
   var r=vh/vw, w, h;
-  if(r>=PORTRAIT_AT){ w=stageShort(vw);
+  if(r>=PORTRAIT_AT){ w=Math.max(stageShort(vw),Math.min(Math.floor(vw),STAGE_W));
     return { w:w, h:Math.round(Math.min(w*2.125,Math.max(w*1.25,w*r))), portrait:true, dense:w<STAGE_H }; }
   // The tablet's own shape or wider is the tablet's own stage, whole, however
   // small the screen: only a stage that changes shape changes size with it.
   if(STAGE_H/r>=STAGE_W) return { w:STAGE_W, h:STAGE_H, portrait:false, dense:false };
+  if(vw/STAGE_W>=STAGE_FIT_AT) return { w:STAGE_W, h:Math.round(STAGE_W*r), portrait:false, dense:false };
   h=stageShort(vh); w=Math.round(h/r);
   // .dense is said of the short side the stage was given, before a screen
   // nearer square is made taller to keep its width: that one is narrow too

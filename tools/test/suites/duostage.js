@@ -51,6 +51,56 @@ test('the stage is 720 on its short side on the Duo, and the tablet keeps its ow
   T.near(Math.min(890 / 1024, 626 / 720), 0.869, 0.002, 'which is 87% on the Duo, where it was 78');
 });
 
+// A screen of w x h laid out as fitStage() lays it, without the window.
+function ipadShape(w, h) {
+  var sh = stageShape(w, h), s = Math.min(w / sh.w, h / sh.h), b = document.body, app = document.querySelector('.app');
+  var reshaped = sh.portrait || sh.w < STAGE_W;
+  duoShape(null);
+  b.classList.toggle('portrait', sh.portrait); b.classList.toggle('compact', reshaped);
+  b.classList.toggle('dense', reshaped && sh.dense); b.classList.toggle('fitpages', reshaped && s < 0.97);
+  app.style.width = sh.w + 'px'; app.style.height = sh.h + 'px';
+  return sh;
+}
+
+test('an iPad Air keeps the tablet\'s width on its side and the screen\'s on end', function (T) {
+  function sh(w, h) { var s = stageShape(w, h); return s.w + 'x' + s.h + (s.portrait ? ' end' : '') + (s.dense ? ' dense' : ''); }
+  T.eq(sh(1180, 820), '1280x889', 'the 11-inch on its side: the tablet\'s width, taller');
+  T.eq(sh(820, 1180), '820x1180 end', 'and on end, as wide as the screen');
+  T.eq(sh(1366, 1024), '1280x960', 'the 13-inch on its side');
+  T.eq(sh(1024, 1366), '1024x1366 end', 'and on end');
+  T.eq(sh(1133, 744), '1280x841', 'an iPad mini on its side, at 89%');
+});
+
+test('on an iPad Air the recipe\'s numbers stand clear of their buttons', function (T) {
+  [[1180, 820], [820, 1180], [1366, 1024], [1024, 1366]].forEach(function (s) {
+    ipadShape(s[0], s[1]);
+    var name = s[0] + 'x' + s[1];
+    T.eq(document.body.classList.contains('compact'), s[1] > s[0], name + ': only on end is the stage reshaped');
+    T.all('#recipeNormal .dose-block').forEach(function (c) {
+      if (!c.offsetWidth) return;
+      var e = c.querySelector('.dose-num,.rv,.th-wrap'), btn = c.querySelectorAll('.dose-adj>.ms-btn');
+      if (!e || btn.length < 2) return;
+      var rg = document.createRange(); rg.selectNodeContents(e);
+      var t = rg.getBoundingClientRect(), lo = btn[0].getBoundingClientRect(), hi = btn[btn.length - 1].getBoundingClientRect();
+      T.atMost(Math.round(lo.right - t.left), 0, name + ' ' + c.id + ' "' + e.textContent.trim() + '" clear of its -');
+      T.atMost(Math.round(t.right - hi.left), 0, name + ' ' + c.id + ' clear of its +');
+    });
+  });
+  duoShape(null);
+});
+
+test('a long chip in the bean list keeps to one line', function (T) {
+  var box = document.createElement('div');
+  box.className = 'ep-chips'; box.style.width = '150px';
+  box.innerHTML = bgChip('Medium-Dark (2차 크랙 초반~절정)');
+  document.body.appendChild(box);
+  var c = box.firstChild;
+  T.eq(c.offsetHeight, 26, 'as tall as a chip of one word');
+  T.atMost(c.offsetWidth, 150, 'no wider than its row');
+  T.ok(c.scrollWidth > c.clientWidth, 'the rest is cut, not wrapped');
+  box.remove();
+});
+
 test('on its side a heavy cup does not run onto the dials', function (T) {
   duoShape('side');
   var w = T.el('#weightNum'), was = w.textContent;
