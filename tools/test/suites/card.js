@@ -163,7 +163,7 @@ test('a grinder by hand: its name, then the grind, on one row', function (T) {
   var name = T.el('#grindHand');
   T.ok(shown(name), 'named');
   T.eq(name.textContent, 'Hand Mill', 'as it is spelled');
-  T.eq(name.getAttribute('onclick'), 'openGrinderPage()', 'a tap opens the grinders');
+  T.ok(!name.getAttribute('onclick') && name.tagName !== 'BUTTON', 'just a name: the list icon opens the grinders');
   T.ok(!shown(T.el('#grindModelBtn')), 'no linked head');
   T.ok(shown(cell('#grindVal')), 'the grind');
   T.near(Math.round(T.box(name).top + T.box(name).height / 2), Math.round(T.box(cell('#grindVal')).top + T.box(cell('#grindVal')).height / 2), 4,
@@ -458,7 +458,8 @@ test('the last shot reads as figures, not buttons', function (T) {
       T.ok(T.h(c) <= 56, 'cell ' + i + ' is two lines of text tall (' + T.h(c) + ')');
     });
     T.ok(parseFloat(T.css(cells[1], 'borderLeftWidth')) > 0, 'a rule between readings');
-    T.ok(T.el('#lsProfile').textContent.indexOf(t('lastShotT')) === 0, 'titled as the last shot');
+    var pn = T.el('#lsProfile').textContent;
+    T.ok(!!pn && pn.indexOf(t('lastShotT')) < 0, 'the profile alone, without the card title: ' + pn);
   });
 });
 
