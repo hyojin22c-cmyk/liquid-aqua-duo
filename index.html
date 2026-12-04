@@ -3565,11 +3565,22 @@ body.compact .live{grid-template-columns:minmax(0,1fr) 300px;padding:11px 14px;g
 body.compact .live>.gauges{padding-left:12px}
 /* Under 800 on its short side (.dense: the Duo at 720) the stage is 1024 wide
    on its side, and the weight had 114px beside the dials: "345.2 g" is 144
-   with its icon and ran 15px onto the pressure dial. The tank's readings are
-   100px in a 160 column and the dials carry their numbers at any width, so
-   the tank gives 16px and the dials 16. */
-body.dense:not(.portrait) .live-row{grid-template-columns:144px minmax(0,1fr)}
-body.dense:not(.portrait) .live{grid-template-columns:minmax(0,1fr) 284px}
+   with its icon and ran 15px onto the pressure dial, so it keeps 146 there.
+   The tank's second line ("148° 스팀  100% 물탱크") is 171px in Korean and 187
+   in English with a machine on, and in a 144 or 160 column it was cut to
+   "물탱" while the weight beside it had room to spare. On the Duo the panel's
+   figures take the iPad's smaller type (13px words, 16px numbers) and tighter
+   gaps (147 and 160 wide), and the panel is 184 wide (164 inside) in both
+   shapes: on its side the dials give up 40 (they carry their numbers at any
+   width, but under about 240 the reading crowds the scale's 3 and 9), on end
+   the weight gives 24 of its 220. */
+body.dense .app .tank-card .tank-content{padding:10px}
+body.dense .tk-pair{gap:6px}
+body.dense .app .tank-card .htemp{gap:3px}
+body.dense .app .tank-card .htemp .ht-v{font-size:16px}
+body.dense .app .tank-card .htemp .ht-l{font-size:13px}
+body.dense .live-row{grid-template-columns:184px minmax(0,1fr)}
+body.dense:not(.portrait) .live{grid-template-columns:minmax(0,1fr) 244px}
 /* At 720 the right column is 640 under the header, and its cards add up to
    623 with two rows of bean chips and 650 with three: the bean card ran 10px
    over and scrolled with nothing to say it did. The covers' heading gives 6px
