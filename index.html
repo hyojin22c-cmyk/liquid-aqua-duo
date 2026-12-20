@@ -3935,6 +3935,14 @@ body.dense:not(.portrait) #slDetail .sl-edit{margin-top:14px}
 body.dense:not(.portrait) #slDetail .ep-save-bar{position:fixed;left:316px;right:50px;bottom:16px;z-index:5}
 body.dense:not(.portrait) #slDetail .sl-canvas-wrap{height:190px}
 body.dense:not(.portrait) #slDetail .sl-temp-wrap{height:96px}
+/* Flow calibrator (upstream 1.261) on its side. The overlay is drawn at the
+   window's own size, 626 tall on the Duo, and under upstream's 260 chart the
+   slider's ends and the save button sat about 104px below the modal's foot,
+   reached only by scrolling. The chart takes the height that is left, between
+   140 and upstream's 260 (150 on the Duo, which leaves 16px for a longer
+   note by the save button), and the column's gaps are 8. On end it all fits. */
+body.dense:not(.portrait) .fcal-main{gap:8px}
+body.dense:not(.portrait) .fcal-chart{height:clamp(140px,calc(100vh - 476px),260px)}
 /* Shot log on end. The strip over the record showed one shot of however many
    there were. Two across, it shows four in the same height and a little more. */
 body.portrait #shotLogPage .ep-body{grid-template-rows:minmax(0,200px) minmax(0,1fr)}
@@ -25874,6 +25882,10 @@ function foldWatch(){
     if(foldBusy()){ _foldT=setTimeout(check,1500); return; }
     window.location.reload(); },600); }
 window.addEventListener('resize',foldWatch);
+// The flow calibrator (upstream 1.261) draws its chart once, at the size its
+// box has then. On the Duo that box is shorter on its side than on end, so
+// turning the phone with the calibrator open left the old drawing stretched.
+window.addEventListener('resize',function(){ var cv=_fcal&&document.getElementById('fcalCurve'); if(cv) fcalDraw(cv); });
 function viewForcedTablet(){ try{ return localStorage.getItem('aurora_view')==='tablet'; }catch(_){ return false; } }
 function phoneShowTablet(){
   try{ localStorage.setItem('aurora_view','tablet'); }catch(_){}

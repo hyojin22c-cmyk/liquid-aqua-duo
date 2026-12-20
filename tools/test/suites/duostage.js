@@ -390,3 +390,31 @@ test('on end the liked switch shares the heading\'s row and a whole pair of shot
   shotList = wasList; slSel = wasSel;
   duoShape(null);
 });
+
+test('turning the phone with the flow calibrator open redraws its chart at the new size', function (T) {
+  var t0 = Date.parse('2026-12-02T14:31:00.000'), m = [], w = 0;
+  for (var i = 0; i <= 120; i++) {
+    var sec = i * 0.25, wf = sec < 10 ? 0 : 6, iso = new Date(t0 + sec * 1000).toISOString().replace('Z', '');
+    if (wf) w += wf * 0.25;
+    m.push({ machine: { timestamp: iso, state: { state: 'espresso', substate: 'pouring' }, flow: sec < 8 ? 2 : 5, pressure: 9, profileFrame: sec < 8 ? 0 : 1 },
+      scale: { timestamp: iso, weight: w, weightFlow: wf } });
+  }
+  var shot = { id: 'duo-fcal', timestamp: '2026-12-02T14:31:00', annotations: {}, measurements: m,
+    workflow: { profile: { title: 'Filter 3', steps: [{ pump: 'flow' }, { pump: 'flow' }] }, context: {},
+      machine: { provenanceStatus: 'captured', flowCalibration: 1 } } };
+  duoShape('side');
+  return openFlowCal(shot).then(function () {
+    var box = T.el('.fcal-chart'), cv = T.el('#fcalCurve');
+    T.near(cv.height, cv.getBoundingClientRect().height * (window.devicePixelRatio || 1), 1.5, 'drawn at its box');
+    box.style.height = '150px';
+    window.dispatchEvent(new Event('resize'));
+    return duoWait(120);
+  }).then(function () {
+    var cv = T.el('#fcalCurve');
+    T.near(cv.height, cv.getBoundingClientRect().height * (window.devicePixelRatio || 1), 1.5, 'drawn again at the new height');
+  }).then(function () {
+    T.el('.fcal-chart').style.height = ''; closeFlowCal(); duoShape(null);
+  }, function (e) {
+    var b = document.querySelector('.fcal-chart'); if (b) b.style.height = ''; closeFlowCal(); duoShape(null); throw e;
+  });
+});
