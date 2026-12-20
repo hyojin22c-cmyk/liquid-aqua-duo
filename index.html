@@ -857,6 +857,13 @@ body.night .ls-flag{color:#fbbf24;background:rgba(245,158,11,.18)}
 .ag-modal{max-width:520px}
 .ag-more{margin-top:8px}
 .mcal-now{font-size:13px;color:var(--ink);margin:4px 0 10px}
+.origin-banner{position:fixed;top:0;left:0;right:0;z-index:900;padding:10px 16px;background:#fef3c7;color:#78350f;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.origin-banner[hidden]{display:none}
+body.night .origin-banner{background:#451a03;color:#fde68a}
+.app-why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--la-accent-soft)}
+.app-why .set-desc{margin:0 0 6px}
+.app-why code{display:block;font-size:12px;line-height:1.4;white-space:pre-wrap;word-break:break-all;color:var(--ink-soft);margin:4px 0}
+.app-why .m-btn{margin-top:6px}
 .mcal-afc{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--la-accent-soft);color:var(--ink);font-size:13px;line-height:1.4}
 .mcal-afc>span{flex:1;min-width:0}
 .mcal-next{color:var(--accent)}
@@ -2431,6 +2438,47 @@ body.night .ep-grid .gname{color:var(--ink)}
 /* a question can be asked from inside any dialog, the keypad's included */
 #laConfirmOverlay{z-index:280}
 .lc-modal{width:440px}
+.fcal-modal .modal-head{gap:10px}
+.fcal-modal .modal-title{flex:1}
+.fcal-tag{font-size:12px;font-weight:600;color:var(--la-accent);background:var(--la-accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.fcal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;min-height:0}
+.fcal-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto;padding-right:4px}
+.fcal-list-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 4px}
+.fcal-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--edge);background:var(--sheet);color:var(--ink);font:inherit;cursor:pointer}
+.fcal-row.on{border-color:var(--la-accent);background:var(--la-accent-soft)}
+.fcal-row .d{font-size:13px;font-weight:600}
+.fcal-row .y{grid-column:1;font-size:12px;color:var(--ink-soft)}
+.fcal-row .m{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.fcal-main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.fcal-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fcal-title{font-size:20px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.fcal-sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.fcal-vals{display:flex;gap:18px;text-align:right}
+.fcal-vals small{display:block;font-size:12px;color:var(--ink-soft)}
+.fcal-vals b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fcal-chart{position:relative;height:260px;background:var(--sheet);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.fcal-chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.fcal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-soft)}
+.fcal-legend span::before{content:'';display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.fcal-legend .lf::before{border-color:#38a8de}
+.fcal-legend .lw::before{border-color:#8b5e34}
+.fcal-legend .lo::before{border-top:2px dashed rgba(128,128,140,.8)}
+.fcal-legend .lz::before{height:10px;border:0;background:rgba(56,168,222,.18)}
+.fcal-pred{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);padding:8px 12px;border-radius:12px;background:var(--la-accent-soft)}
+.fcal-pred b{font-variant-numeric:tabular-nums}
+.fcal-pred em{font-style:normal;font-size:12px;color:var(--ink-soft)}
+.fcal-mult{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fcal-mult .k{font-size:15px;font-weight:600;color:var(--ink)}
+.fcal-big{font:inherit;font-size:30px;font-weight:700;color:var(--la-accent);background:none;border:0;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.fcal-pct{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.fcal-reset{margin-left:auto}
+.fcal-slider input[type=range]{flex:1}
+.fcal-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);padding:0 54px;margin-top:-6px;font-variant-numeric:tabular-nums}
+.fcal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:12px}
+.fcal-foot span{font-size:13px;color:var(--ink-soft);line-height:1.45}
+.fcal-entry{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:12px;color:var(--ink-soft)}
+.fcal-entry b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){ .fcal{grid-template-columns:1fr} .fcal-list{flex-direction:row;overflow-x:auto;max-height:none} .fcal-row{min-width:150px} .fcal-head{flex-direction:column} .fcal-vals{text-align:left} }
 .lc-body{font-size:15px;font-weight:500;line-height:1.55;color:var(--ink-soft);white-space:pre-line;overflow-wrap:anywhere}
 .lc-body:empty{display:none}
 .pl-ov{position:fixed;inset:0;z-index:265;background:rgba(30,27,58,.55);display:flex;align-items:center;justify-content:center}
@@ -3940,6 +3988,7 @@ body.portrait #tagPage .ep-body{grid-template-columns:minmax(0,1fr);grid-templat
 </style>
 </head>
 <body>
+<div class="origin-banner" id="originBanner" role="alert" hidden></div>
 <div class="stage-wrap">
 <div class="app">
 
@@ -4949,6 +4998,12 @@ body.portrait #tagPage .ep-body{grid-template-columns:minmax(0,1fr);grid-templat
 
 <!-- The skin's own yes-or-no. The browser's confirm() ignores the night
      theme, the language and the type size, and a screenshot cannot see it. -->
+<div class="overlay" id="fcalOverlay" onclick="if(event.target===this)closeFlowCal()">
+  <div class="modal wide fcal-modal" role="dialog" aria-modal="true" aria-labelledby="fcalTitle">
+    <div class="modal-head"><div class="modal-title" id="fcalTitle" data-i18n="fcalTitle">Flow calibrator</div><span id="fcalTag"></span><button class="modal-close" onclick="closeFlowCal()">&times;</button></div>
+    <div class="modal-body" id="fcalBody"></div>
+  </div>
+</div>
 <div class="overlay" id="laConfirmOverlay" onclick="if(event.target===this)dismissOverlay(this)">
   <div class="modal lc-modal" role="alertdialog" aria-modal="true" aria-labelledby="lcTitle" aria-describedby="lcBody">
     <div class="modal-head"><div class="modal-title" id="lcTitle"></div><button class="modal-close" onclick="lcChoose(false)">×</button></div>
@@ -5088,7 +5143,7 @@ var I18N={
     vizGraph:'Visualizer shot',
     catSkin:'Skin', skinHistory:'Update history', 
     pluginViaApp:'Plugins are installed, switched and set up in the Decaid app, under Plugins on its dashboard.', skinViaApp:'Skin updates are installed from the Decaid app: Web Interface on its dashboard, then the menu at the top right, then Check for updates.', skinOpenApp:'Open the Decaid app', autoUpdViaApp:'Automatic updates are turned on in the Decaid app’s settings.', skinUpToDate:'This skin is up to date.',
-    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}, and Decaid takes changes only from a page opened by its number, so saves here will fail.', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Approve the install on the tablet itself.', skinCheckFailed:'Update check failed',
+    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}. Decaid refuses requests from a page opened by a name it has not been told to allow (from 0.9.5 every request, before that saves).', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Decaid is not allowed to install apps yet. On the tablet open Settings > Apps > Special app access > Install unknown apps > Decaid, allow it and press Update again, or update from the Decaid app\u2019s own settings, which asks for it.', skinCheckFailed:'Update check failed',
     skinNewer:'v{v} is available.', skinNewsFail:'Could not load the update history.',
     skinInstalledTag:'running', skinAll:'All releases',
     skinStale:'v{v} is installed but this page is still running v{r}. Reload to use it.', skinReload:'Reload', reloadBusy:'Wait until the machine has finished, then reload.',
@@ -5279,7 +5334,7 @@ var I18N={
     connFind:'Scan again', connStUp:'connected', connStWorking:'working', connStConnecting:'Connecting', connRetrying:'Searching again\u2026',
     connStSeen:'found', connStAway:'remembered, out of range',
     connViaPlugin:'plugin', connOwned:'Held by the machine',
-    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
+    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', fwPubDesc:'What is published: ask GitHub which firmware is out for this machine. It only looks; installing is done from what the app carries, above.', fwPubCheck:'Check published firmware', fwPubChecking:'Checking\u2026', fwPubLatest:'Published: {v} ({c}).', fwPubCurrent:'The installed firmware is the published one or newer.', fwPubNewerThanApp:'It is newer than the firmware this app carries; update the Decaid app to be able to install it.', fwPubInApp:'The app carries it: install it with the update above.', fwPubNone:'No firmware is published for this machine.', fwPubIncomplete:'The check did not complete ({r}), so this says nothing about whether the machine is current.', fwPubRetry:'Try again after {t}.', fwPubFailed:'The check failed.', fwPubUnsupported:'This gateway cannot check published firmware (Decaid 0.9.5 or later can).', originAllow:'To keep using the name, add it on the tablet under Decaid Settings > Security > Allowed host names.', machineViaApp:'The gateway\u2019s security setting (extension management authorization) is on, so a skin cannot do this. Do it in the Decaid app\u2019s own settings on the tablet.', updWhyTitle:'Why:', updDiagCopy:'Copy diagnostics', updDiagCopied:'Diagnostics copied', updWhy_sigmeta:'The tablet could not read the signing details of the downloaded APK, so the check before installing stopped it. This is a known problem on Android 9 and 10 firmware (Decaid #1282). The APK itself is fine: download it from GitHub and install it over the app. There is no need to uninstall.', updWhy_signer:'The downloaded APK is signed differently from the installed app. An official update cannot be installed over an app you built yourself.', updWhy_broken:'The downloaded file could not be read as an APK. The download may be damaged; try again.', updWhy_download:'The download did not finish. Check the network and free space, then try again.', updWhy_check:'Checking GitHub for the update failed, possibly a rate limit. Try again in a while.', updWhy_other:'Installing failed unexpectedly. Copy the diagnostics and add them to a Decaid issue.', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
     thermoNone:'no thermometer', tMilkReached:'Milk reached {v}° — steam stopped',
     connJoin:'Connect', connDrop:'Disconnect', connForget:'Forget',
     cnRecord:'list: {g}', cnUse:'Use', cnNotUsed:'not in use, {g} is', cnNoGrinder:'no grinder',
@@ -5298,7 +5353,7 @@ var I18N={
     connScanFound:'Found {list}', connScanItem:'{k} \u00d7{n}', connScanNone:'No new devices found', connDevice:'Device',
     dosingScanFailed:'The search failed:',
     dosingScale:'Dosing scale', dosingScaleDesc:'A second scale to weigh the dose on. It is held open for this skin only, is never used to weigh a shot, and is let go when the app closes.',
-    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
+    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingPluginDevice:'\u201c{n}\u201d belongs to an installed plugin, not a scale. It was let go as the dosing scale so the plugin can connect it.', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
     dosingReading:'Dosing reading',
     dosingTareHint:'The \u2696 beside the dose on the main screen zeroes it too, without coming in here.', dosingWaiting:'Waiting for the scale', dosingWaitBrew:'Waiting for the machine and brewing scale first', dosingTare:'Zero',
     dosingHeld:'Dosing scale connected', dosingHoldFailed:'Could not hold the dosing scale',
@@ -5410,6 +5465,7 @@ var I18N={
     wfStage_espresso:'Espresso', wfStage_water:'Hot water', wfStage_steam:'Steam',
     wfSaved:'Done', wfRecent:'Recent', wfLoaded:'Loaded', wfAll:'All', wfHistEmpty:'None of these yet', wfStartWhere:'Everything above is already set on the machine. Start it from Extract in the top bar, or from the group head.',
     rsTitle:'Shot feedback', afcTagManual:'manual', afcTagAuto:'auto', afcTagPaused:'paused', afcShort:'Flow cal', afcNoSerial:'Enter your DE1 serial number in the plugin settings first.', afcPaused:'Calibration is paused. Open the plugin and use Check again.', afcManualNote:'This profile uses its own manual value. It is written when the profile is loaded.', afcAutoNote:'Learned from this profile’s usable weighed shots. It is written when the profile is loaded.', afcAutoNone:'Auto has not learned a value for this profile yet. Pull a shot with the scale on.', mcalAfcOn:'Auto Flow Calibration sets this value for each profile when it is loaded. A change made here pauses it until you review it in the plugin.', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
+    fcalTitle:'Flow calibrator', fcalOpen:'Flow calibration', fcalEntryFit:'Worked out from this shot\u2019s scale data', fcalEntryNone:'Redraw this shot at another multiplier', fcalHistory:'Shots of this profile', fcalRecorded:'Recorded', fcalCurrent:'Current', fcalMachineFlow:'Machine flow', fcalWeightFlow:'Weight flow', fcalOriginal:'Original', fcalWindow:'Measured stretch', fcalPredicted:'Predicted', fcalRough:'rough: the stretch was not steady', fcalUsePred:'Use prediction', fcalValue:'Flow multiplier', fcalReset:'Reset', fcalNoFit:'No prediction from this shot.', fcalNoFit_missing_historical_multiplier:'No prediction: the shot did not record the multiplier it was pulled at (Decaid 0.9.5 or later records it).', fcalNoFit_no_scale_data:'No prediction: the shot has no scale data.', fcalNoFit_last_step_unknown:'No prediction: the last step of the shot is unknown.', fcalNoFit_insufficient_last_step:'No prediction: the last step was too short.', fcalNoFit_insufficient_last_step_evidence:'No prediction: the last step had no steady weighed stretch of 2 s or more.', fcalNoFit_out_of_range:'No prediction: the result was outside 0.35 to 2.0.', fcalNoFit_invalid_machine_timestamps:'No prediction: the shot\u2019s timing is broken.', fcalApplyAfc:'Apply to Manual', fcalAfcNote:'Auto Flow Calibration keeps this as the Manual value for {p} and writes it whenever that profile is loaded.', fcalAfcOther:'Load {p} first: the plugin takes a Manual value only for the profile loaded now.', fcalAfcSame:'Manual already holds this value.', fcalAfcBusy:'The plugin cannot take a value right now. Open it to see why.', fcalAfcNoView:'Could not read Auto Flow Calibration. Open the plugin to check it.', fcalAfcConfirm:'Set the Manual flow calibration of {p} to {v}?', fcalAfcSaved:'Manual {v} set for {p}', fcalAfcWaiting:'Manual {v} saved for {p}; written when the machine is idle', fcalAfcFailed:'The plugin did not confirm the change.', fcalNoCurrent:'Could not read the machine\u2019s current value.', fcalMachineSame:'The machine already has this value.', fcalMachineNote:'Saved to the machine, so every profile uses it.', fcalMachineAfc:'Saved to the machine. Auto Flow Calibration counts it as an outside change and pauses until you review it.',
     rsModeIcon:'On', rsModeOff:'Off',
    
     rsYield:'Yield {y}g (target {w}g)', rsYieldOnly:'Yield {y}g', rsStopOther:'The shot was stopped ({r}), so this weight says nothing about the grind', rsVShort:'It came up short of the target',
@@ -5595,7 +5651,7 @@ var I18N={
     vizGraph:'Visualizer 샷',
     catSkin:'스킨', skinHistory:'업데이트 내역', 
     pluginViaApp:'플러그인 설치, 켜기·끄기, 설정은 Decaid 앱 대시보드의 Plugins에서 할 수 있습니다.', skinViaApp:'스킨 업데이트는 Decaid 앱에서 설치합니다. 대시보드의 Web Interface 화면 오른쪽 위 메뉴에서 Check for updates를 누르세요.', skinOpenApp:'Decaid 앱 열기', autoUpdViaApp:'자동 업데이트는 Decaid 앱의 설정에서 켤 수 있습니다.', skinUpToDate:'스킨이 최신입니다.',
-    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 숫자 주소로 연 페이지에서만 변경을 받으므로 여기서 저장하면 실패합니다.', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'설치는 태블릿에서 직접 승인해야 합니다.', skinCheckFailed:'업데이트 확인 실패',
+    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 허용하지 않은 이름 주소로 연 페이지의 요청을 거절합니다(0.9.5부터는 모든 요청, 그 전에는 저장).', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'Decaid에 앱 설치 권한이 아직 없습니다. 태블릿의 설정 › 앱 › 특별한 앱 액세스 › 알 수 없는 앱 설치 › Decaid에서 허용한 뒤 다시 누르거나, 권한을 직접 묻는 Decaid 앱 자체 설정에서 업데이트하세요.', skinCheckFailed:'업데이트 확인 실패',
     skinNewer:'v{v}를 사용할 수 있습니다.', skinNewsFail:'업데이트 내역을 불러오지 못했습니다.',
     skinInstalledTag:'사용 중', skinAll:'전체 릴리스',
     skinStale:'v{v}가 설치되었지만 이 화면은 아직 v{r}입니다. 새로고침하면 적용됩니다.', skinReload:'새로고침', reloadBusy:'머신 동작이 끝난 뒤 새로고침하세요.',
@@ -5790,7 +5846,7 @@ var I18N={
     connFind:'다시 찾기', connStUp:'연결됨', connStWorking:'처리 중', connStConnecting:'연결 중', connRetrying:'다시 찾는 중\u2026',
     connStSeen:'찾음', connStAway:'기억됨, 범위 밖',
     connViaPlugin:'플러그인', connOwned:'머신이 가진 기기',
-    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
+    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', fwPubDesc:'게시된 펌웨어: 이 머신용으로 나온 최신 펌웨어를 GitHub에서 확인합니다. 확인만 하고, 설치는 위에서 앱에 포함된 펌웨어로 합니다.', fwPubCheck:'게시된 펌웨어 확인', fwPubChecking:'확인 중\u2026', fwPubLatest:'게시된 최신: {v} ({c}).', fwPubCurrent:'설치된 펌웨어가 게시된 최신과 같거나 더 새롭습니다.', fwPubNewerThanApp:'앱에 포함된 펌웨어보다 새 버전입니다. Decaid 앱을 업데이트하면 설치할 수 있습니다.', fwPubInApp:'앱에 포함돼 있으니 위의 업데이트로 설치할 수 있습니다.', fwPubNone:'이 머신용으로 게시된 펌웨어가 없습니다.', fwPubIncomplete:'확인을 끝내지 못했습니다({r}). 그래서 머신이 최신인지는 알 수 없습니다.', fwPubRetry:'{t} 이후에 다시 시도하세요.', fwPubFailed:'확인에 실패했습니다.', fwPubUnsupported:'이 게이트웨이는 게시된 펌웨어 확인을 지원하지 않습니다(Decaid 0.9.5 이상에서 가능).', originAllow:'이름을 계속 쓰려면 태블릿의 Decaid 설정 › 보안 › 허용 호스트 이름에 추가하세요.', machineViaApp:'게이트웨이 보안 설정(확장 관리 인증)이 켜져 있어 스킨에서는 이 작업을 할 수 없습니다. 태블릿의 Decaid 앱 설정에서 하세요.', updWhyTitle:'원인:', updDiagCopy:'진단 정보 복사', updDiagCopied:'진단 정보를 복사했습니다', updWhy_sigmeta:'받은 APK의 서명 정보를 이 태블릿이 읽지 못해 설치 전 검사에서 막혔습니다. Android 9·10 펌웨어에서 알려진 문제입니다(Decaid #1282). APK 자체는 정상이니 GitHub에서 받아 덮어쓰기로 설치하세요. 앱을 지울 필요는 없습니다.', updWhy_signer:'받은 APK의 서명이 설치된 앱과 다릅니다. 직접 빌드한 앱 위에는 공식 업데이트를 설치할 수 없습니다.', updWhy_broken:'받은 파일을 APK로 읽을 수 없습니다. 다운로드가 손상됐을 수 있으니 다시 시도하세요.', updWhy_download:'다운로드가 끝까지 되지 않았습니다. 네트워크와 저장 공간을 확인하고 다시 시도하세요.', updWhy_check:'업데이트 확인(GitHub)에 실패했습니다. 요청 제한일 수 있으니 잠시 뒤 다시 시도하세요.', updWhy_other:'설치 단계에서 예기치 않은 오류가 났습니다. 진단 정보를 복사해 Decaid 이슈에 붙여 주세요.', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
     thermoNone:'온도계 없음', tMilkReached:'우유 {v}° 도달 — 스팀을 멈췄습니다',
     connJoin:'연결', connDrop:'해제', connForget:'잊기',
     cnRecord:'목록: {g}', cnUse:'사용', cnNotUsed:'사용 안 함 · 지금 {g} 사용 중', cnNoGrinder:'그라인더 없음',
@@ -5809,7 +5865,7 @@ var I18N={
     connScanFound:'{list}를 찾았습니다', connScanItem:'{k} {n}대', connScanNone:'새로 찾은 기기가 없습니다', connDevice:'기기',
     dosingScanFailed:'찾기에 실패했습니다:',
     dosingScale:'도징 저울', dosingScaleDesc:'도징 무게를 재는 두 번째 저울입니다. 이 스킨을 위해서만 잡아 두며, 추출 계량에는 쓰이지 않고 앱을 닫으면 놓습니다.',
-    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
+    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingPluginDevice:'“{n}” 은 저울이 아니라 설치된 플러그인의 장치입니다. 플러그인이 연결할 수 있게 도징 저울에서 놓았습니다.', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
     dosingReading:'도징 측정값',
     dosingTareHint:'메인 화면 도스 옆의 ⚖ 를 눌러도 영점이 잡힙니다. 여기까지 들어오지 않아도 됩니다.', dosingWaiting:'저울을 기다리는 중', dosingWaitBrew:'머신과 추출 저울 연결을 먼저 기다리는 중', dosingTare:'영점',
     dosingHeld:'도징 저울을 연결했습니다', dosingHoldFailed:'도징 저울을 잡지 못했습니다',
@@ -5922,6 +5978,7 @@ var I18N={
     wfStage_espresso:'에스프레소', wfStage_water:'온수', wfStage_steam:'스팀',
     wfSaved:'완료', wfRecent:'최근 워크플로우', wfLoaded:'불러왔습니다', wfAll:'전체', wfHistEmpty:'해당하는 기록이 없습니다', wfStartWhere:'위 내용은 이미 머신에 저장됐습니다. 상단의 추출 버튼이나 그룹헤드로 시작하세요.',
     rsTitle:'추출 피드백', afcTagManual:'수동', afcTagAuto:'자동', afcTagPaused:'멈춤', afcShort:'유량 보정', afcNoSerial:'먼저 플러그인 설정에 DE1 시리얼 번호를 넣으세요.', afcPaused:'보정이 멈췄습니다. 플러그인을 열어 Check again을 누르세요.', afcManualNote:'이 프로파일은 직접 정한 수동 값을 씁니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNote:'이 프로파일의 쓸 만한 저울 샷으로 배운 값입니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNone:'아직 이 프로파일로 배운 값이 없습니다. 저울을 켜고 추출해 보세요.', mcalAfcOn:'자동 유량 보정 플러그인이 프로파일을 불러올 때마다 이 값을 그 프로파일용 값으로 바꿉니다. 여기서 바꾸면 플러그인이 멈추고, 플러그인 화면에서 확인해야 다시 동작합니다.', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
+    fcalTitle:'유량 보정 계산기', fcalOpen:'유량 보정', fcalEntryFit:'이 샷의 저울 기록으로 계산한 값', fcalEntryNone:'다른 보정값으로 이 샷을 다시 그려 봅니다', fcalHistory:'이 프로파일의 샷', fcalRecorded:'추출 당시', fcalCurrent:'현재', fcalMachineFlow:'머신 유량', fcalWeightFlow:'무게 유량', fcalOriginal:'원래 기록', fcalWindow:'계산 구간', fcalPredicted:'예측값', fcalRough:'참고용: 구간이 고르지 않았습니다', fcalUsePred:'예측값 쓰기', fcalValue:'유량 보정값', fcalReset:'되돌리기', fcalNoFit:'이 샷으로는 예측할 수 없습니다.', fcalNoFit_missing_historical_multiplier:'예측 불가: 추출 당시의 보정값이 기록되지 않은 샷입니다(Decaid 0.9.5부터 기록).', fcalNoFit_no_scale_data:'예측 불가: 저울 기록이 없는 샷입니다.', fcalNoFit_last_step_unknown:'예측 불가: 샷의 마지막 단계를 알 수 없습니다.', fcalNoFit_insufficient_last_step:'예측 불가: 마지막 단계가 너무 짧습니다.', fcalNoFit_insufficient_last_step_evidence:'예측 불가: 마지막 단계에 2초 이상 고르게 무게가 늘어난 구간이 없습니다.', fcalNoFit_out_of_range:'예측 불가: 결과가 0.35~2.0 밖입니다.', fcalNoFit_invalid_machine_timestamps:'예측 불가: 샷의 시간 기록이 깨져 있습니다.', fcalApplyAfc:'수동 값으로 적용', fcalAfcNote:'자동 유량 보정 플러그인이 이 값을 {p}의 수동 값으로 두고, 이 프로파일을 불러올 때마다 머신에 씁니다.', fcalAfcOther:'먼저 {p} 프로파일을 불러오세요. 플러그인은 지금 불러온 프로파일의 수동 값만 받습니다.', fcalAfcSame:'수동 값이 이미 이 값입니다.', fcalAfcBusy:'플러그인이 지금은 값을 받을 수 없습니다. 플러그인을 열어 이유를 확인하세요.', fcalAfcNoView:'자동 유량 보정 플러그인을 읽지 못했습니다. 플러그인을 열어 확인하세요.', fcalAfcConfirm:'{p}의 수동 유량 보정을 {v}로 정할까요?', fcalAfcSaved:'{p} 수동 {v}로 정했습니다', fcalAfcWaiting:'{p} 수동 {v}를 저장했습니다. 머신이 쉬는 상태가 되면 씁니다', fcalAfcFailed:'플러그인이 변경을 확인해 주지 않았습니다.', fcalNoCurrent:'머신의 현재 값을 읽지 못했습니다.', fcalMachineSame:'머신이 이미 이 값입니다.', fcalMachineNote:'머신에 저장되어 모든 프로파일에 쓰입니다.', fcalMachineAfc:'머신에 저장됩니다. 자동 유량 보정 플러그인은 이를 외부 변경으로 보고, 플러그인 화면에서 확인할 때까지 멈춥니다.',
     rsModeIcon:'사용', rsModeOff:'사용 안 함',
    
     rsYield:'추출량 {y}g (목표 {w}g)', rsYieldOnly:'추출량 {y}g', rsStopOther:'샷이 도중에 멈춰({r}) 이번 무게로는 분쇄를 판단할 수 없습니다', rsVShort:'목표보다 적게 나왔습니다',
@@ -6446,6 +6503,7 @@ function forgetDosingReading(){
   if(typeof renderMilkRow==='function') renderMilkRow();
   if(typeof syncConnDosing==='function') syncConnDosing(); }
 function initWebSockets(){
+  checkOriginReach();
   openWs('machine','/ws/v1/machine/snapshot',function(s){
     // The socket can deliver a burst of frames at once. Spacing samples by
     // the machine's own timestamp keeps the trace evenly paced when it does.
@@ -8295,7 +8353,40 @@ function dosingId(){
   if(prefs.dosingScaleId) return prefs.dosingScaleId;
   var held=scaleDevices().filter(function(d){ return d.connectionRole==='auxiliary'; })[0];
   return held?held.id:''; }
-function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'; }); }
+// The native Bookoo scale driver takes any name with "bookoo" in it, so an
+// MT80 ("BOOKOO MT80 ...") turns up as a scale whenever its plugin did not
+// claim it first. A name an installed plugin claims is that plugin's device.
+var _pluginBleNames=[], _pluginScaleLetGo={};
+function pluginBleNamesFrom(list){
+  var out=[];
+  (Array.isArray(list)?list:[]).forEach(function(p){
+    ((p&&p.drivers)||[]).forEach(function(d){
+      var n=d&&d.ble&&d.ble.match&&d.ble.match.name;
+      if(!n||typeof n!=='object') return;
+      ['exact','prefix','contains'].forEach(function(k){
+        if(typeof n[k]==='string'&&n[k]) out.push({how:k,value:n[k].toLowerCase()}); }); }); });
+  return out; }
+function pluginClaimsName(name){
+  var s=String(name||'').toLowerCase(); if(!s) return false;
+  return _pluginBleNames.some(function(m){
+    return m.how==='exact'?s===m.value:m.how==='prefix'?s.indexOf(m.value)===0:s.indexOf(m.value)>=0; }); }
+function pluginOwnedScale(d){
+  return !!d&&d.type==='scale'&&String(d.id||'').indexOf('plugin:')!==0&&pluginClaimsName(d.name); }
+// Held here or chosen here, it is let go and forgotten once, so the gateway
+// does not reconnect it as a scale on its next start.
+function letGoPluginOwnedScales(){
+  (state.devices||[]).forEach(function(d){
+    if(!pluginOwnedScale(d)) return;
+    var chosen=prefs.dosingScaleId===d.id, held=d.connectionRole==='auxiliary';
+    if(!chosen&&!held) return;
+    if(chosen){ prefs.dosingScaleId=''; savePrefs();
+      closeWs('dosing'); state.dosingConnected=false; state.dosingWeight=null; }
+    if(_pluginScaleLetGo[d.id]) return;
+    _pluginScaleLetGo[d.id]=true;
+    toast(t('dosingPluginDevice').replace('{n}',d.name||d.id),'err');
+    api('PUT','/api/v1/devices/disconnect',{deviceId:d.id}).catch(function(){})
+      .then(function(){ return api('PUT','/api/v1/devices/forget',{deviceId:d.id}).catch(function(){}); }); }); }
+function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'&&!pluginOwnedScale(d); }); }
 function deviceById(id){ var f=(state.devices||[]).filter(function(d){ return d.id===id; }); return f[0]||null; }
 // The scale the shot is weighed on cannot also be held as the dosing scale.
 // A gateway that predates connection roles reports none at all, and a connected
@@ -8385,6 +8476,7 @@ function releaseDosingScale(id){
 // Called whenever the device list changes: take the hold when the chosen scale
 // turns up, and let the socket follow it.
 function syncDosing(){
+  letGoPluginOwnedScales();
   renderDosingRow(); syncConnDosing();
   if(!dosingSupported()) return;
   var id=dosingId(); if(!id) return;
@@ -8399,7 +8491,7 @@ function syncDosing(){
 function dosingMaybeHold(){
   if(!dosingSupported()||state.shotRunning) return;
   var id=dosingId(), d=id?deviceById(id):null;
-  if(!d||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
+  if(!d||pluginOwnedScale(d)||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
   if(!connStagesSettled()) return;
   if(Date.now()-_dosingHoldAt<8000) return;
   _dosingHoldAt=Date.now();
@@ -8848,6 +8940,7 @@ function thermoPluginsFrom(list){
     return p&&p.id!==DOSER_PLUGIN&&p.loaded!==false&&(p.drivers||[]).some(function(d){ return d&&d.type==='sensor'; }); })
     .map(function(p){ return p.id; }); }
 function setPluginDevices(list){
+  _pluginBleNames=pluginBleNamesFrom(list);
   setThermoPlugins(thermoPluginsFrom(list));
   setDoserOn(doserOnFrom(list)); }
 function setThermoPlugins(ids){
@@ -8973,11 +9066,21 @@ function connectDevice(id,body,ms,opts){
     function(e){ delete _connInFlight[id]; if(opts.late!==false) _connLate[id]=Date.now(); throw e; });
   _connInFlight[id]=done;
   return done; }
+// Decaid 0.9.5 moved the scan to POST and keeps the GET only for older
+// clients; a gateway from before that answers the POST 404 or 405, and from
+// then on it is asked by GET.
+var _scanGetOnly=false;
+function scanDevices(){
+  var q='/api/v1/devices/scan?connect=false';
+  if(_scanGetOnly) return api('GET',q,null,60000);
+  return api('POST',q,null,60000).catch(function(e){
+    if(e&&(e.status===404||e.status===405)){ _scanGetOnly=true; return api('GET',q,null,60000); }
+    throw e; }); }
 function connRetry(id,body,ms,first){
   _connRetry[id]=true; toast(t('connRetrying'));
   if(connOpen()) renderConnModal();
   scanBegin();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000).then(function(list){
+  return scanDevices().then(function(list){
       scanEnd();
       if(Array.isArray(list)) state.devices=list;
       var st=connDevState(list,id);
@@ -9375,7 +9478,7 @@ function connScan(){
   if(connLocked()) return;
   _dosingScanning=true; scanBegin(); renderConnModal(); syncConnDosing();
   var before=(state.devices||[]).slice();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){ if(Array.isArray(list)) state.devices=list;
       toast(connScanSays(before,state.devices||[]),'ok'); },
       function(e){ toast(t('dosingScanFailed')+' '+apiErrorText(e),'err'); })
@@ -11618,7 +11721,7 @@ function dosingScan(){
   if(_dosingScanning||state.shotRunning) return Promise.resolve();
   _dosingScanning=true; scanBegin(); renderDosingRow(); syncConnDosing();
   var before=scaleDevices().length;
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){
       if(Array.isArray(list)) state.devices=list;
       var found=scaleDevices().length;
@@ -11908,7 +12011,7 @@ function mcalWrite(next){
   return api('POST','/api/v1/machine/calibration',{flowMultiplier:next}).then(function(){
     _mcal.cur=next; _mcal.next=null;
     toast(t('mcalSaved'),'ok'); return loadMachineCal(); })
-    .catch(function(e){ toast(t('saveFailed')+' '+apiErrorText(e),'err'); }); }
+    .catch(function(e){ toast(needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+apiErrorText(e),'err'); }); }
 // ── Firmware ────────────────────────────────────────────────────────
 // Ported from insight/streamline.js so the three skins behave alike: a firmware
 // flash is not something to get subtly different on one of them.
@@ -11968,7 +12071,7 @@ function consumeFirmwareStream(res,onProgress){
       return pump(); }); }
   return pump(); }
 function fwHttpError(status){
-  var m={400:t('fwErrBody'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
+  var m={400:t('fwErrBody'),401:t('machineViaApp'),403:t('machineViaApp'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
          413:t('fwErrBody'),422:t('fwErrInvalid'),503:t('fwErrNoMachine')};
   return new Error(m[status]||(t('fwFailed')+' ('+status+')')); }
 // Flash a bundled catalog artifact. `force` bypasses only the version-newer
@@ -12111,6 +12214,7 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
         +escapeHtml(t('updateFirmware'))+'</button></div>'; }
     if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
     if(s.releaseNotes) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(String(s.releaseNotes).slice(0,400))+'</div>';
+    h+='<div class="fw-pub" id="fwPub">'+fwPubHtml()+'</div>';
     h+='<div id="fwProgress" class="fw-prog" style="display:none"></div>';
     // manual file upload: the developer/recovery path the other skins also offer
     h+='<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwManual'))+'</div>';
@@ -12124,6 +12228,42 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
     // is when a flash has gone wrong and the page is not showing progress.
     h+='<button class="m-btn stop" id="fwCancel" style="margin-top:18px" onclick="fwCancel()">'+escapeHtml(t('fwCancelBtn'))+'</button>';
     box.innerHTML=h; fwPaintProgress(); fwSetButtons(); }); }
+// Decaid 0.9.5 can look up what firmware is published for a stream, without
+// reading the machine, downloading or installing anything. It is asked only
+// when pressed, since every check spends the shared GitHub allowance, and an
+// answer that is not complete is never shown as being current.
+var _fwPub=null, _fwPubBusy=false;
+function fwFamily(){ return /bengle/i.test(String(machineInfo.model||''))?'bengle':'de1'; }
+function fwCheckPublished(){
+  if(_fwPubBusy) return Promise.resolve();
+  _fwPubBusy=true; fwPubPaint();
+  return api('POST','/api/v1/machine/firmware/check',{machineFamily:fwFamily(),channel:'stable'},20000)
+    .then(function(r){ _fwPub={res:r}; },
+      function(e){ _fwPub=(e&&(e.status===404||e.status===405))?{unsupported:true}:{error:apiErrorText(e)}; })
+    .then(function(){ _fwPubBusy=false; fwPubPaint(); }); }
+function fwPubPaint(){ var el=document.getElementById('fwPub'); if(el) el.innerHTML=fwPubHtml(); }
+function fwPubVerdict(r){
+  var pub=parseInt(r.candidate&&r.candidate.releaseVersion,10), s=_fwSummary||{};
+  if(!(pub>0)) return '';
+  if(s.installedBuild!=null&&s.installedBuild>=pub) return t('fwPubCurrent');
+  if(s.latestBuild!=null&&pub>s.latestBuild) return t('fwPubNewerThanApp');
+  return t('fwPubInApp'); }
+function fwPubHtml(){
+  var btn='<button class="m-btn tinted" onclick="fwCheckPublished()"'+(_fwPubBusy?' disabled':'')+'>'
+    +escapeHtml(_fwPubBusy?t('fwPubChecking'):t('fwPubCheck'))+'</button>';
+  var p=_fwPub, msg='';
+  if(p&&p.unsupported) msg=t('fwPubUnsupported');
+  else if(p&&p.error) msg=t('fwPubFailed')+' '+p.error;
+  else if(p&&p.res){ var r=p.res;
+    if(r.status==='available'&&r.candidate){
+      msg=t('fwPubLatest').replace('{v}',String(r.candidate.releaseVersion||'')).replace('{c}',String(r.candidate.channel||'stable'))
+        +' '+fwPubVerdict(r); }
+    else if(r.status==='none_published') msg=t('fwPubNone');
+    else { msg=t('fwPubIncomplete').replace('{r}',String(r.reason||r.status||''));
+      if(r.retryAt) msg+=' '+t('fwPubRetry').replace('{t}',new Date(r.retryAt).toLocaleTimeString()); } }
+  return '<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwPubDesc'))+'</div>'
+    +'<div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap">'+btn+'</div>'
+    +(msg?'<div class="set-desc" style="margin-top:8px">'+escapeHtml(msg)+'</div>':''); }
 function fwModelName(m){ return m==='DE1Plus'?'DE1+':(m||'—'); }
 function fwApplyClick(){
   var s=_fwSummary; if(!s||!s.artifactId){ toast(t('fwNoArtifact'),'err'); return; }
@@ -12136,7 +12276,63 @@ function fwApplyClick(){
 // current without polling; the REST read is only the fallback for a socket that
 // never came up.
 var appUpdate=null, _appFetched=false;
-function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; renderAppUpdate(); }
+function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; if(s.phase!=='error') _updWhy=null; renderAppUpdate(); }
+// The update state says only that the install failed. Why is in the gateway's
+// own log (0.9.4 and later write the APK check's reason and what was
+// downloaded), which the log route serves to the device's own pages, so a
+// failed update reads it once and says what it found.
+var _updWhy=null, UPD_LOG_KB=256;
+var UPD_ANY=/APK validation rejected|APK download failed|Error downloading update|App update download failed|App update installation failed|Failed to install APK|Error checking for updates|Update check before install failed/i;
+var UPD_RULES=[
+  {k:'sigmeta',re:/APK validation rejected: .*signing certificate metadata/i},
+  {k:'signer',re:/APK validation rejected: .*(signer does not match|multiple signers|signer metadata is ambiguous|has no signing certificates)/i},
+  {k:'broken',re:/APK validation rejected: .*(archive parser returned no package metadata|file is empty|missing or not a regular file|package identity)/i},
+  {k:'other',re:/APK validation rejected:/i},
+  {k:'download',re:/APK download failed|Error downloading update|App update download failed/i},
+  {k:'check',re:/Error checking for updates|Update check before install failed/i},
+  {k:'other',re:/Failed to install APK|App update installation failed/i}];
+function updLogTime(line){ var m=/^\[[^\]]*\] (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)/.exec(line); return m?Date.parse(m[1]+'T'+m[2]):null; }
+function updLogStrip(line){ return String(line).replace(/^\[[^\]]*\] /,'').replace(/(\d\d:\d\d:\d\d)\.\d+/,'$1'); }
+function updLogMsg(line){ var i=line.indexOf(' - '); return i>=0?line.slice(i+3):line; }
+// The log is newest first. The newest failure line marks the attempt, and only
+// lines within a few seconds of it belong to that attempt.
+function updateLogReason(text){
+  var lines=String(text||'').split(/\r?\n/), at=-1;
+  for(var i=0;i<lines.length;i++){ if(UPD_ANY.test(lines[i])){ at=i; break; } }
+  if(at<0) return null;
+  var t0=updLogTime(lines[at]), win=[];
+  for(var j=at;j<lines.length&&win.length<40;j++){
+    var tj=updLogTime(lines[j]);
+    if(tj!=null&&t0!=null&&Math.abs(t0-tj)>10000) break;
+    win.push(lines[j]); }
+  var kind='other', line=lines[at];
+  outer: for(var r=0;r<UPD_RULES.length;r++){
+    for(var w=0;w<win.length;w++){ if(UPD_RULES[r].re.test(win[w])){ kind=UPD_RULES[r].k; line=win[w]; break outer; } } }
+  var size='';
+  for(var x=at;x<lines.length&&x<at+60;x++){
+    if(/Downloaded update: bytes=|APK download failed: receivedBytes=/.test(lines[x])){ size=updLogStrip(lines[x]); break; } }
+  return {kind:kind,line:updLogStrip(line),size:size}; }
+function loadUpdWhy(){
+  if(_updWhy) return;
+  var st=_updWhy={res:null,loading:true};
+  fetch(GATEWAY.http+'/api/v1/logs?kb='+UPD_LOG_KB,{cache:'no-store'})
+    .then(function(r){ return r.ok?r.text():''; })
+    .then(function(txt){ st.res=updateLogReason(txt); },function(){})
+    .then(function(){ st.loading=false; if(_updWhy===st) renderAppUpdate(); }); }
+function updWhyHtml(){
+  var w=_updWhy&&_updWhy.res; if(!w) return '';
+  return '<div class="app-why"><div class="set-desc"><b>'+escapeHtml(t('updWhyTitle'))+'</b> '+escapeHtml(t('updWhy_'+w.kind))+'</div>'
+    +'<code>'+escapeHtml(updLogMsg(w.line))+'</code>'
+    +(w.size?'<code>'+escapeHtml(updLogMsg(w.size))+'</code>':'')
+    +'<button class="m-btn" onclick="copyUpdateDiag(_updWhy&&_updWhy.res)">'+escapeHtml(t('updDiagCopy'))+'</button></div>'; }
+function copyUpdateDiag(w){
+  if(!w) return;
+  var s=appUpdate||{};
+  copyPhoneUrl(['Decaid app update failed',
+    'installed: '+(s.currentVersion||'?')+'  available: '+(s.latestVersion||'?'),
+    'skin: '+SKIN_ID+' '+(skinRunningVer||''),
+    'browser: '+navigator.userAgent,
+    w.line, w.size].filter(Boolean).join('\n'),'updDiagCopied'); }
 function fetchAppUpdate(){ if(_appFetched) return; _appFetched=true;
   api('GET','/api/v1/update').then(onAppUpdate).catch(function(){ _appFetched=false; }); }
 function appSend(cmd){ var ws=sockets.update;
@@ -12170,7 +12366,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
   var h='<div class="sp-info-grid">'+infoCell(t('installed'),s.currentVersion||'—')
     +infoCell(t('available'),s.latestVersion||'—')+'</div>';
   var note='';
-  if(ph==='error') note=s.error||t('appFailed');
+  if(ph==='error'){ note=s.error||t('appFailed'); loadUpdWhy(); }
   else if(ph==='checking') note=t('appChecking');
   else if(ph==='downloading') note=t('appDownloading')+(s.progress!=null?' '+Math.round(s.progress*100)+'%':'');
   else if(ph==='installing') note=t('appInstalling');
@@ -12181,6 +12377,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
     +'<button class="m-btn primary" id="appAct" onclick="appInstall()"'+((can&&!busy)?'':' disabled')+'>'+escapeHtml(label)+'</button>'
     +'<button class="m-btn tinted" id="appChk" onclick="appCheck()"'+(busy?' disabled':'')+'>'+escapeHtml(t('appCheck'))+'</button></div>';
   if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
+  if(ph==='error') h+=updWhyHtml();
   if(can&&!s.installable) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(t('appManual'))+'</div>';
   if(ph==='downloading'&&s.progress!=null){
     h+='<div class="fw-prog"><div class="fw-prog-track"><div class="fw-prog-fill" style="width:'+Math.round(s.progress*100)+'%"></div></div></div>'; }
@@ -12505,6 +12702,288 @@ function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];
 function afcWhy(r){ return AFC_WHY.indexOf(r)>=0?t('afcWhy_'+r):t('afcWhyOther').replace('{r}',r); }
+// ── Flow calibrator ─────────────────────────────────────────────────
+// A shot pulled with the scale on says how far the machine's flow estimate
+// was from what reached the cup. The shot records the multiplier it was
+// pulled at (workflow.machine.flowCalibration), so its flow divided by that
+// is the pump's raw estimate, and the multiplier that makes it match the
+// cup is worked out the way Auto Flow Calibration 2.x does it
+// (fixed_zero_lag_v2): one-second windows every half second over the last
+// extraction step, weighted down where the pressure moves, fitted with a
+// Huber regression. Only a prediction: nothing is written until asked.
+var FCAL_MIN=0.35, FCAL_MAX=2.0, FCAL_STEP=0.005, AFC_VIEW_MS=8000;
+var _fcal=null;
+function fcTs(v){
+  if(typeof v==='number'&&isFinite(v)) return Math.abs(v)>1e11?v/1000:v;
+  if(typeof v!=='string'||!v) return null;
+  var n=Date.parse(v); return isFinite(n)?n/1000:null; }
+function fcAt(rows,time,f,maxGap){
+  for(var i=0;i+1<rows.length;i++){ var a=rows[i], b=rows[i+1];
+    if(time<a.ts||time>b.ts) continue;
+    if(b.ts<=a.ts||b.ts-a.ts>maxGap) return null;
+    if(!isFinite(a[f])||!isFinite(b[f])) return null;
+    return a[f]+(time-a.ts)/(b.ts-a.ts)*(b[f]-a[f]); }
+  return null; }
+function fcMean(rows,start,end,f,maxGap){
+  var pts=[{ts:start,v:fcAt(rows,start,f,maxGap)}];
+  rows.forEach(function(r){ if(r.ts>start&&r.ts<end) pts.push({ts:r.ts,v:r[f]}); });
+  pts.push({ts:end,v:fcAt(rows,end,f,maxGap)});
+  var sum=0;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].v==null||!isFinite(pts[i].v)) return null;
+    if(i){ var dt=pts[i].ts-pts[i-1].ts; if(!(dt>0)||dt>maxGap) return null; sum+=dt*(pts[i].v+pts[i-1].v)/2; } }
+  return sum/(end-start); }
+function fcMedian(v){ var s=v.slice().sort(function(a,b){ return a-b; }); return s[Math.floor(s.length/2)]; }
+function fcRegress(rows){
+  var w=rows.map(function(r){ return r.w; }), m=1;
+  var delta=Math.max(0.2,fcMedian(rows.map(function(r){ return r.y; }))*0.1);
+  for(var it=0;it<12;it++){ var num=0, den=0;
+    rows.forEach(function(r,i){ num+=w[i]*r.x*r.y; den+=w[i]*r.x*r.x; });
+    m=num/den;
+    w=rows.map(function(r){ return r.w*Math.min(1,delta/Math.max(1e-9,Math.abs(r.y-m*r.x))); }); }
+  var loss=0, norm=0;
+  rows.forEach(function(r){ var e=Math.abs(r.y-m*r.x);
+    loss+=r.w*(e<=delta?e*e/2:delta*(e-delta/2)); norm+=r.w*r.y*r.y; });
+  return {multiplier:m, loss:norm>0?loss/norm:Infinity}; }
+function fcalRecorded(s){
+  var v=s&&s.workflow&&s.workflow.machine&&s.workflow.machine.flowCalibration;
+  return (typeof v==='number'&&isFinite(v)&&v>0)?v:null; }
+function flowFitShot(s){
+  function fail(r){ return {fitted:false, reason:r}; }
+  var rec=fcalRecorded(s); if(rec==null) return fail('missing_historical_multiplier');
+  var ms=(s&&Array.isArray(s.measurements))?s.measurements:[];
+  var scale=[], seen={};
+  ms.forEach(function(p){ var sc=p&&p.scale; if(!sc) return;
+    var ts=fcTs(sc.timestamp); if(ts==null||seen[ts]) return;
+    if(!isFinite(sc.weight)||!isFinite(sc.weightFlow)) return;
+    seen[ts]=1; scale.push({ts:ts,weight:+sc.weight,weightFlow:+sc.weightFlow}); });
+  scale.sort(function(a,b){ return a.ts-b.ts; });
+  if(scale.length<3) return fail('no_scale_data');
+  var mac=[];
+  for(var i=0;i<ms.length;i++){ var mm=ms[i]&&ms[i].machine; if(!mm) continue;
+    var ts=fcTs(mm.timestamp);
+    if(ts==null||(mac.length&&ts<=mac[mac.length-1].ts)) return fail('invalid_machine_timestamps');
+    mac.push({ts:ts,flow:mm.flow,pressure:mm.pressure,frame:mm.profileFrame,
+      esp:mm.state==='espresso'||!!(mm.state&&mm.state.state==='espresso')}); }
+  var last=mac.length-1; while(last>=0&&!mac[last].esp) last--;
+  if(last<0||mac[last].frame!==Math.floor(mac[last].frame)) return fail('last_step_unknown');
+  var frame=mac[last].frame, first=last;
+  while(first>0&&mac[first-1].esp&&mac[first-1].frame===frame) first--;
+  var step=mac.slice(first,last+1);
+  if(step.length<3||step.some(function(m){ return !isFinite(m.flow)||!isFinite(m.pressure); })) return fail('insufficient_last_step');
+  var t0=step[0].ts, tN=step[step.length-1].ts, blocks=[];
+  for(var a=t0;a+1<=tN;a+=0.5){ var b=a+1;
+    var flow=fcMean(step,a,b,'flow',0.5); if(!(flow>=0.3)) continue;
+    var pr=[fcAt(step,a,'pressure',0.5)];
+    step.forEach(function(m){ if(m.ts>a&&m.ts<b) pr.push(m.pressure); });
+    pr.push(fcAt(step,b,'pressure',0.5));
+    if(pr.some(function(p){ return p==null||!isFinite(p); })) continue;
+    var range=Math.max.apply(null,pr)-Math.min.apply(null,pr);
+    var w0=fcAt(scale,a,'weight',1), w1=fcAt(scale,b,'weight',1), y=fcMean(scale,a,b,'weightFlow',1);
+    if(!(w0>=5)||!(w1>w0)||!(y>=0.3)) continue;
+    blocks.push({start:a,end:b,x:flow/rec,y:y,w:1/(1+Math.pow(range/0.5,2))}); }
+  var cover=0; blocks.forEach(function(bk,i){ cover+=(i&&bk.start<blocks[i-1].end)?bk.end-blocks[i-1].end:1; });
+  if(blocks.length<3||cover<2) return fail('insufficient_last_step_evidence');
+  var fit=fcRegress(blocks);
+  if(!isFinite(fit.multiplier)||fit.multiplier<FCAL_MIN||fit.multiplier>FCAL_MAX) return fail('out_of_range');
+  var pw=blocks.reduce(function(sum,bk){ return sum+bk.w; },0)/blocks.length, warn=[];
+  if(fit.loss>0.02) warn.push('high_residual');
+  if(pw<0.5) warn.push('pressure_transitions_dominate');
+  return {fitted:true, multiplier:fit.multiplier, frame:frame, blocks:blocks.length,
+    windowStart:blocks[0].start-mac[0].ts, windowEnd:blocks[blocks.length-1].end-mac[0].ts, warnings:warn}; }
+function fcalPreviewFlow(flow,rec,value){ return (rec>0&&value>0)?flow*value/rec:flow; }
+function fcalRound(v){ return Math.round(v*1000)/1000; }
+function fcalX(v){ return (v==null||!isFinite(v))?'\u2014':'\u00d7'+(+v).toFixed(3); }
+// The shot log offers it under the chart, with the prediction on the button.
+function fcalEntryHtml(s){
+  if(!s||!s.measurements||!s.measurements.length) return '';
+  var f=flowFitShot(s);
+  return '<div class="fcal-entry"><button type="button" class="m-btn" onclick="openFlowCalFor(\''+escapeAttr(String(s.id))+'\')">'
+    +escapeHtml(t('fcalOpen'))+(f.fitted?' <b>'+escapeHtml(fcalX(f.multiplier))+'</b>':'')+'</button>'
+    +'<span>'+escapeHtml(f.fitted?t('fcalEntryFit'):t('fcalEntryNone'))+'</span></div>'; }
+function openFlowCalFor(id){ var s=slFull[id]||(slSel&&slSel.id===id?slSel:null); if(s) return openFlowCal(s); }
+function fcalAfcOn(){ return afcIsV2(_afc)&&_afc.enabled===true; }
+function fcalProfileTitle(s){ return String((s&&s.workflow&&s.workflow.profile&&s.workflow.profile.title)||''); }
+function fcalLoadCurrent(){
+  var F=_fcal; if(!F) return Promise.resolve();
+  if(fcalAfcOn()){
+    return api('GET','/api/v1/plugins/'+AFC_ID+'/view',null,AFC_VIEW_MS).then(function(v){
+      if(_fcal!==F) return; F.view=(v&&typeof v==='object')?v:null;
+      F.current=(F.view&&isFinite(F.view.value)&&F.view.value>0)?+F.view.value:null; },
+      function(){ if(_fcal===F){ F.view=null; F.current=null; } }); }
+  return api('GET','/api/v1/machine/calibration').then(function(r){
+    if(_fcal!==F) return;
+    F.current=(r&&isFinite(r.flowMultiplier)&&r.flowMultiplier>0)?+r.flowMultiplier:null;
+    if(F.current!=null){ _mcal.cur=F.current; _mcal.known=true; } },
+    function(){ if(_fcal===F) F.current=null; }); }
+function openFlowCal(s){
+  var keep=_fcal&&_fcal.value;
+  _fcal={shot:s, rec:fcalRecorded(s), fit:flowFitShot(s), current:null, view:null, value:null, busy:false, msg:''};
+  var F=_fcal;
+  document.getElementById('fcalOverlay').classList.add('show'); ovSync();
+  renderFlowCal();
+  return fcalLoadCurrent().then(function(){
+    if(_fcal!==F) return;
+    var start=keep||F.current||F.rec||1;
+    F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,start))); F.start=F.value;
+    renderFlowCal(); }); }
+function closeFlowCal(){ _fcal=null; var ov=document.getElementById('fcalOverlay'); if(ov){ ov.classList.remove('show','primed'); ovSync(); } }
+function fcalPickShot(id){
+  var F=_fcal; if(!F) return;
+  var hit=slFull[id];
+  var p=hit?Promise.resolve(hit):api('GET','/api/v1/shots/'+encodeURIComponent(id));
+  return p.then(function(s){ if(_fcal!==F||!s) return;
+    if(s.measurements&&s.measurements.length) slFull[s.id]=s;
+    F.shot=s; F.rec=fcalRecorded(s); F.fit=flowFitShot(s); F.msg=''; renderFlowCal(); }).catch(function(){}); }
+function fcalSetValue(v){
+  var F=_fcal; if(!F||!isFinite(v)) return;
+  F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,+v))); F.msg='';
+  fcalRefresh(); }
+function fcalStep(d){ if(_fcal&&_fcal.value!=null) fcalSetValue(_fcal.value+d); }
+function fcalReset(){ var F=_fcal; if(F) fcalSetValue(F.current||F.rec||1); }
+function fcalUsePrediction(){ var F=_fcal; if(F&&F.fit&&F.fit.fitted) fcalSetValue(F.fit.multiplier); }
+function fcalKeypad(){
+  var F=_fcal; if(!F||F.value==null) return;
+  openKeypadFor({ value:F.value, dp:3, min:FCAL_MIN, max:FCAL_MAX, title:t('fcalValue'), unit:'',
+    onOk:function(x){ fcalSetValue(x); } }); }
+// The plugin keeps a Manual value per profile and writes it when that profile
+// is loaded, and it only takes one for the profile loaded now. Without the
+// plugin the value goes to the machine, where it applies to every profile.
+function fcalApplyInfo(){
+  var F=_fcal; if(!F||F.value==null) return {target:'machine',can:false,note:''};
+  if(fcalAfcOn()){
+    var v=F.view, pf=v&&v.profile, title=fcalProfileTitle(F.shot);
+    if(!v||!pf) return {target:'afc',can:false,note:t('fcalAfcNoView')};
+    if(pf.title!==title) return {target:'afc',can:false,note:t('fcalAfcOther').replace('{p}',title||'\u2014')};
+    if(pf.mode==='manual'&&isFinite(pf.manualValue)&&fcalRound(pf.manualValue)===F.value) return {target:'afc',can:false,note:t('fcalAfcSame')};
+    if(v.canSetMode!==true) return {target:'afc',can:false,note:t('fcalAfcBusy')};
+    return {target:'afc',can:true,note:t('fcalAfcNote').replace('{p}',title)}; }
+  if(F.current==null) return {target:'machine',can:false,note:t('fcalNoCurrent')};
+  if(fcalRound(F.current)===F.value) return {target:'machine',can:false,note:t('fcalMachineSame')};
+  return {target:'machine',can:true,note:t(afcWrites(_afc)?'fcalMachineAfc':'fcalMachineNote')}; }
+function fcalApply(){
+  var F=_fcal, info=fcalApplyInfo(); if(!F||!info.can||F.busy) return Promise.resolve();
+  var val=F.value, title=fcalProfileTitle(F.shot);
+  var q=info.target==='afc'?t('fcalAfcConfirm').replace('{p}',title).replace('{v}',fcalX(val))
+    :t('mcalConfirm').replace('{a}',F.current.toFixed(3)).replace('{b}',val.toFixed(3));
+  return laConfirm({title:q,ok:t(info.target==='afc'?'fcalApplyAfc':'mcalSave')}).then(function(yes){
+    if(!yes||_fcal!==F) return;
+    F.busy=true; fcalRefresh();
+    var w=info.target==='afc'
+      ?api('POST','/api/v1/plugins/'+AFC_ID+'/mode',{mode:'manual',value:val,profileKey:F.view.profile.key,context:F.view.context},30000)
+        .then(function(r){ if(!r||r.saved!==true) throw new Error(t('fcalAfcFailed'));
+          F.msg=t(r.waiting?'fcalAfcWaiting':'fcalAfcSaved').replace('{p}',title).replace('{v}',fcalX(val));
+          toast(F.msg,'ok'); afcLoad(); })
+      :api('POST','/api/v1/machine/calibration',{flowMultiplier:val}).then(function(){
+          _mcal.cur=val; _mcal.next=null; F.msg=t('mcalSaved'); toast(F.msg,'ok'); });
+    return w.catch(function(e){
+        F.msg=needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+(e&&e.message&&!e.status?e.message:apiErrorText(e));
+        toast(F.msg,'err'); })
+      .then(function(){ if(_fcal!==F) return; return fcalLoadCurrent(); })
+      .then(function(){ if(_fcal!==F) return; F.busy=false; renderFlowCal(); }); }); }
+function fcalShotRows(){
+  var F=_fcal, title=fcalProfileTitle(F.shot);
+  var rows=(shotList||[]).filter(function(x){ return fcalProfileTitle(x)===title; });
+  if(!rows.some(function(x){ return x.id===F.shot.id; })) rows.unshift(F.shot);
+  return rows.slice(0,40).map(function(x){
+    var an=x.annotations||{}, c=(x.workflow&&x.workflow.context)||{};
+    var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight, yld=an.actualYield!=null?an.actualYield:c.targetYield;
+    var rec=fcalRecorded(x);
+    return '<button type="button" class="fcal-row'+(x.id===F.shot.id?' on':'')+'" onclick="fcalPickShot(\''+escapeAttr(String(x.id))+'\')">'
+      +'<span class="d">'+escapeHtml(fmtShotDate(x))+'</span>'
+      +'<span class="y">'+(dose!=null?escapeHtml((+dose).toFixed(1))+' g':'')+(yld!=null?' \u2192 '+escapeHtml((+yld).toFixed(1))+' g':'')+'</span>'
+      +'<span class="m">'+(rec!=null?escapeHtml(fcalX(rec)):'')+'</span></button>'; }).join(''); }
+function fcalModeTag(){
+  if(!fcalAfcOn()) return '';
+  var pf=_fcal.view&&_fcal.view.profile;
+  return '<span class="fcal-tag">AutoCal'+(pf?' \u00b7 '+escapeHtml(t(pf.mode==='manual'?'afcTagManual':'afcTagAuto')):'')+'</span>'; }
+function renderFlowCal(){
+  var F=_fcal, body=document.getElementById('fcalBody'); if(!F||!body) return;
+  var s=F.shot, st=splitTitle(fcalProfileTitle(s)||'Shot'), stats=shotStats(s), an=s.annotations||{}, c=(s.workflow&&s.workflow.context)||{};
+  var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight;
+  var yld=an.actualYield!=null?an.actualYield:(stats.weight!=null?stats.weight:c.targetYield);
+  var sub=[fmtShotDate(s), stats.seconds?stats.seconds.toFixed(1)+' s':'',
+    (dose!=null?(+dose).toFixed(1)+' g':'')+(yld!=null?' \u2192 '+(+yld).toFixed(1)+' g':'')].filter(Boolean).join(' \u00b7 ');
+  var fit=F.fit;
+  body.innerHTML='<div class="fcal">'
+    +'<div class="fcal-list"><div class="fcal-list-h">'+escapeHtml(t('fcalHistory'))+'</div>'+fcalShotRows()+'</div>'
+    +'<div class="fcal-main">'
+      +'<div class="fcal-head"><div><div class="fcal-title">'+escapeHtml(st.name)+'</div><div class="fcal-sub">'+escapeHtml(sub)+'</div></div>'
+        +'<div class="fcal-vals"><div><small>'+escapeHtml(t('fcalRecorded'))+'</small><b>'+escapeHtml(fcalX(F.rec))+'</b></div>'
+        +'<div><small>'+escapeHtml(t('fcalCurrent'))+'</small><b>'+escapeHtml(fcalX(F.current))+'</b></div></div></div>'
+      +'<div class="fcal-chart"><canvas id="fcalCurve"></canvas></div>'
+      +'<div class="fcal-legend"><span class="lf">'+escapeHtml(t('fcalMachineFlow'))+' <small>ml/s</small></span>'
+        +'<span class="lw">'+escapeHtml(t('fcalWeightFlow'))+' <small>g/s</small></span>'
+        +'<span class="lo">'+escapeHtml(t('fcalOriginal'))+'</span>'
+        +(fit.fitted?'<span class="lz">'+escapeHtml(t('fcalWindow'))+'</span>':'')+'</div>'
+      +'<div class="fcal-pred">'+(fit.fitted
+        ?'<span>'+escapeHtml(t('fcalPredicted'))+' <b>'+escapeHtml(fcalX(fit.multiplier))+'</b>'
+          +(fit.warnings.length?' <em>'+escapeHtml(t('fcalRough'))+'</em>':'')+'</span>'
+          +'<button type="button" class="m-btn" onclick="fcalUsePrediction()">'+escapeHtml(t('fcalUsePred'))+'</button>'
+        :'<span>'+escapeHtml(t('fcalNoFit_'+fit.reason)!=='fcalNoFit_'+fit.reason?t('fcalNoFit_'+fit.reason):t('fcalNoFit'))+'</span>')+'</div>'
+      +'<div class="fcal-mult"><span class="k">'+escapeHtml(t('fcalValue'))+'</span>'
+        +'<button type="button" class="fcal-big" id="fcalVal" onclick="fcalKeypad()"></button><span class="fcal-pct" id="fcalPct"></span>'
+        +'<button type="button" class="m-btn fcal-reset" onclick="fcalReset()">'+escapeHtml(t('fcalReset'))+'</button></div>'
+      +'<div class="ep-slider-row fcal-slider"><button type="button" class="ms-btn" onclick="fcalStep(-'+FCAL_STEP+')">\u2212</button>'
+        +'<input type="range" id="fcalRange" min="'+FCAL_MIN+'" max="'+FCAL_MAX+'" step="0.001" oninput="fcalSetValue(+this.value)" aria-label="'+escapeAttr(t('fcalValue'))+'">'
+        +'<button type="button" class="ms-btn" onclick="fcalStep('+FCAL_STEP+')">+</button></div>'
+      +'<div class="fcal-scale"><span>'+FCAL_MIN.toFixed(3)+'</span><span>'+FCAL_MAX.toFixed(3)+'</span></div>'
+      +'<div class="fcal-foot"><span id="fcalNote"></span><button type="button" class="m-btn primary" id="fcalApply" onclick="fcalApply()"></button></div>'
+    +'</div></div>';
+  var tag=document.getElementById('fcalTag'); if(tag) tag.innerHTML=fcalModeTag();
+  fcalRefresh(); }
+function fcalRefresh(){
+  var F=_fcal; if(!F) return;
+  var v=F.value, el=document.getElementById('fcalVal'); if(el) el.textContent=fcalX(v);
+  var pct=document.getElementById('fcalPct');
+  if(pct){ var base=F.rec||F.current; pct.textContent=(v!=null&&base)?((v>=base?'+':'')+((v/base-1)*100).toFixed(1)+'%'):''; }
+  var rg=document.getElementById('fcalRange'); if(rg&&v!=null) rg.value=v;
+  var info=fcalApplyInfo(), btn=document.getElementById('fcalApply'), note=document.getElementById('fcalNote');
+  if(btn){ btn.textContent=t(info.target==='afc'?'fcalApplyAfc':'mcalSave'); btn.disabled=!info.can||F.busy; }
+  if(note) note.textContent=F.msg||info.note;
+  var cv=document.getElementById('fcalCurve'); if(cv) fcalDraw(cv); }
+function fcalDraw(canvas){
+  var F=_fcal; if(!F) return;
+  var dpr=window.devicePixelRatio||1, r=canvas.getBoundingClientRect();
+  if(!r.width) r={width:canvas.width||600,height:canvas.height||260};
+  canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+  var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var W=r.width, H=r.height; ctx.clearRect(0,0,W,H);
+  var m=shotSlice(F.shot); if(m.length<2) return;
+  var night=document.body.classList.contains('night');
+  var t0=fcTs((m[0].machine||{}).timestamp)||0, rec=F.rec, val=F.value||rec;
+  var pts=m.map(function(p){ var mc=p.machine||{}, sc=p.scale||{};
+    return {x:(fcTs(mc.timestamp)||t0)-t0, f:isFinite(mc.flow)?+mc.flow:null,
+      w:isFinite(sc.weightFlow)?+sc.weightFlow:null}; });
+  var span=Math.max(1,pts[pts.length-1].x), top=4;
+  pts.forEach(function(p){
+    if(p.f!=null) top=Math.max(top,p.f,fcalPreviewFlow(p.f,rec,val));
+    if(p.w!=null) top=Math.max(top,Math.min(p.w,12)); });
+  top=Math.ceil(top);
+  var L=30, R=10, T=10, B=22, PW=W-L-R, PH=H-T-B;
+  function X(x){ return L+x/span*PW; }
+  function Y(y){ return T+PH-Math.max(0,Math.min(y,top))/top*PH; }
+  ctx.font='11px Inter,system-ui,sans-serif'; ctx.fillStyle=night?'rgba(255,255,255,.55)':'rgba(40,30,70,.55)';
+  ctx.strokeStyle=night?'rgba(255,255,255,.07)':'rgba(139,92,246,.10)'; ctx.lineWidth=1;
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  var yStep=top>8?2:1;
+  for(var gy=0;gy<=top;gy+=yStep){ ctx.beginPath(); ctx.moveTo(L,Y(gy)); ctx.lineTo(L+PW,Y(gy)); ctx.stroke(); ctx.fillText(String(gy),L-6,Y(gy)); }
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  var xStep=span>40?10:5;
+  for(var gx=0;gx<=span;gx+=xStep){ ctx.beginPath(); ctx.moveTo(X(gx),T); ctx.lineTo(X(gx),T+PH); ctx.stroke(); ctx.fillText(gx+'s',X(gx),T+PH+5); }
+  if(F.fit&&F.fit.fitted){
+    var mt0=null; (F.shot.measurements||[]).some(function(p){ if(p&&p.machine){ mt0=fcTs(p.machine.timestamp); return true; } return false; });
+    var off=(mt0!=null?mt0:t0)-t0;
+    ctx.fillStyle=hexA(SERIES.flow,night?0.10:0.08);
+    ctx.fillRect(X(F.fit.windowStart+off),T,Math.max(0,X(F.fit.windowEnd+off)-X(F.fit.windowStart+off)),PH); }
+  function line(get,color,dash,width){
+    ctx.beginPath(); var on=false;
+    pts.forEach(function(p){ var y=get(p); if(y==null){ on=false; return; }
+      if(on) ctx.lineTo(X(p.x),Y(y)); else { ctx.moveTo(X(p.x),Y(y)); on=true; } });
+    ctx.setLineDash(dash||[]); ctx.strokeStyle=color; ctx.lineWidth=width||2; ctx.stroke(); ctx.setLineDash([]); }
+  line(function(p){ return p.f; },night?'rgba(255,255,255,.45)':'rgba(60,50,90,.45)',[5,4],1.5);
+  line(function(p){ return p.w; },SERIES.wflow,null,2);
+  line(function(p){ return p.f==null?null:fcalPreviewFlow(p.f,rec,val); },SERIES.flow,null,2.2); }
 // ── Plugin surfaces ─────────────────────────────────────────────────
 // A plugin that declares an http `skin` endpoint answers it with small fixed
 // kinds of UI, the contract Streamline defines (docs/plugin-surfaces.md in
@@ -12680,7 +13159,7 @@ function syncPluginsIntro(){
 // same refusal.
 function originRefused(e,h){
   if(!e) return false;
-  if(e.status===403) return /not allowed from this browser origin/i.test(String(e.detail||e.message||''));
+  if(e.status===403) return /not allowed from this browser origin|from this browser origin|on the device address|only answers its IP address|started by another site/i.test(String(e.detail||e.message||''));
   if(h===undefined) h=location.hostname;
   return !e.status&&e.name!=='AbortError'&&!hostIsNumeric(h); }
 function needsApp(e){ if(originRefused(e)) return false;
@@ -12695,6 +13174,19 @@ function mgmtRefusalText(e,fallback){
 // number; opened by a name, every save here would fail without a word.
 function hostIsNumeric(h){ h=String(h||'');
   return isLocalHost(h)||/^\d{1,3}(\.\d{1,3}){3}$/.test(h)||h.indexOf(':')>=0; }
+// From 0.9.5 the gateway refuses every request from a page opened by a name
+// it has not been told to allow, so nothing on the page works, not only
+// saving. Asked once at start, and only for a page opened by a name.
+function checkOriginReach(h){
+  if(h===undefined) h=location.hostname;
+  var b=document.getElementById('originBanner');
+  if(hostIsNumeric(h)){ if(b) b.hidden=true; return Promise.resolve(); }
+  return api('GET','/api/v1/manifest',null,5000).then(function(){ if(b) b.hidden=true; },
+    function(e){ if(e&&e.name==='AbortError') return;
+      if(e&&e.status&&e.status!==403) return;
+      if(!b) return;
+      b.textContent=t('originName').replace('{h}',h)+' '+t('originAllow')+' '+originHowText();
+      b.hidden=false; }); }
 function originNoticeHtml(h){
   if(h===undefined) h=location.hostname;
   if(hostIsNumeric(h)) return '';
@@ -22612,6 +23104,7 @@ function renderShotDetail(s){ var wrap=document.getElementById('slDetail'); if(s
       +metric(stats.peakPressure?stats.peakPressure.toFixed(1):null,t('peak')+' bar')
       +metric(stats.volume!=null?stats.volume.toFixed(1):null,t('volume')+' ml')
     +'</div>'
+    +fcalEntryHtml(s)
     +'</div>'
     +'<div class="sl-edit">'
     +shotReadLogHtml(s)
